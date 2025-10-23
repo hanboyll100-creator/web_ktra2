@@ -1,0 +1,718 @@
+/* style.css */
+body {
+  margin: 0; /* Xóa khoảng trắng mặc định của body */
+  font-family: sans-serif;
+}
+
+header {
+  background-color: #f8f9fa; /* Màu nền cho header, bạn có thể thay đổi */
+  padding: 10px 20px; /* Thêm một chút đệm */
+  border-bottom: 1px solid #e7e7e7;
+  display: flex; /* Bật Flexbox để sắp xếp các mục con nằm ngang */
+  justify-content: space-between; /* Đẩy logo sang trái, icons sang phải */
+  align-items: center; /* Căn giữa các mục theo chiều dọc */
+}
+
+.logo img {
+  height: 60px; /* Đặt chiều cao cho logo, bạn có thể điều chỉnh */
+  width: auto; /* Chiều rộng sẽ tự động điều chỉnh theo tỷ lệ */
+}
+
+.logo a {
+  display: flex; /* Bật Flexbox để sắp xếp các mục con nằm ngang */
+  align-items: center; /* Căn giữa các mục (ảnh và khối text) theo chiều dọc */
+  gap: 15px; /* Tạo khoảng cách 15px giữa ảnh và khối text */
+  text-decoration: none; /* Bỏ gạch chân mặc định của link */
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column; /* Sắp xếp 2 dòng text theo chiều dọc */
+}
+
+.logo-text p {
+  margin: 0; /* Xóa khoảng trắng mặc định của thẻ p */
+  color: #0077cc; /* Đặt màu chữ là xanh nước biển */
+  font-weight: bold; /* Làm chữ đậm hơn cho dễ đọc */
+}
+
+/* --- CSS cho Icons ở góc phải trên cùng --- */
+.header-icons {
+  display: flex; /* Sắp xếp các icon nằm ngang */
+  gap: 20px; /* Khoảng cách giữa các icon */
+}
+
+.header-icons a {
+  color: #0077cc; /* Màu icon, có thể điều chỉnh */
+  font-size: 24px; /* Kích thước icon */
+  text-decoration: none; /* Bỏ gạch chân nếu có */
+  transition: color 0.3s ease; /* Hiệu ứng chuyển màu khi hover */
+}
+
+.header-icons a:hover {
+  color: #004a99; /* Màu icon khi di chuột qua */
+}
+
+/* --- CSS cho Menu chính --- */
+.main-menu {
+  background-color: #004a99; /* Màu nền xanh nước biển cho menu */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Thêm bóng đổ nhẹ */
+}
+
+.main-menu ul {
+  display: flex; /* Sắp xếp các mục menu nằm ngang */
+  justify-content: center; /* Căn giữa các mục menu */
+  list-style: none; /* Bỏ dấu chấm đầu dòng */
+  margin: 0;
+  padding: 0;
+}
+
+.main-menu a {
+  display: block; /* Để link chiếm hết không gian của thẻ li */
+  padding: 15px 20px; /* Thêm đệm để dễ click hơn */
+  color: white; /* Màu chữ là màu trắng */
+  text-decoration: none; /* Bỏ gạch chân của link */
+  font-weight: bold;
+  transition: background-color 0.3s ease; /* Hiệu ứng chuyển màu nền mượt mà */
+}
+
+.main-menu a:hover {
+  background-color: #0066cc; /* Đổi màu nền khi di chuột qua */
+}
+
+/* --- CSS cho Ảnh Banner --- */
+.banner-image {
+  width: 100%;
+  height: 60vh; /* Chiều cao banner bằng 60% chiều cao màn hình, có thể điều chỉnh */
+  min-height: 400px; /* Chiều cao tối thiểu để không bị quá thấp trên màn hình nhỏ */
+}
+
+.banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Giữ tỷ lệ ảnh và cắt phần thừa, tránh bị méo ảnh */
+}
+
+/* --- CSS cho Tiêu đề phần --- */
+.section-title {
+  text-align: center; /* Căn giữa chữ */
+  font-size: 2.5rem;  /* Cỡ chữ to (tương đương 40px) */
+  font-weight: bold;  /* In đậm */
+  color: #010407;     
+  padding: 40px 20px; /* Thêm khoảng đệm trên dưới và trái phải */
+  margin: 0;          /* Xóa margin mặc định */
+}
+
+/* --- CSS cho bố cục 2 cột --- */
+.two-column-section {
+  display: flex;
+  gap: 20px; /* Khoảng cách giữa 2 cột */
+  padding: 0 20px 40px 20px; /* Thêm đệm xung quanh (trên, phải, dưới, trái) */
+}
+
+.column {
+  flex: 1; /* Mỗi cột chiếm một nửa không gian còn lại */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden; /* Đảm bảo ảnh bo góc theo thẻ div */
+}
+
+.column img {
+  width: 100%; /* Ảnh chiếm toàn bộ chiều rộng của cột */
+  height: auto; /* Giữ đúng tỷ lệ ảnh */
+  display: block; /* Xóa khoảng trắng thừa bên dưới ảnh */
+}
+
+/* --- CSS cho khu vực ảnh đơn --- */
+.single-image-section {
+  padding: 40px 20px; /* Thêm khoảng đệm trên dưới và trái phải */
+  background-color: #f8f9fa; /* Thêm màu nền nhẹ để tách biệt khỏi nền trắng */
+}
+
+.single-image-section img {
+  display: block; /* Để có thể dùng margin auto căn giữa */
+  margin: 0 auto; /* Căn giữa ảnh theo chiều ngang */
+  max-width: 100%; /* Đảm bảo ảnh không tràn ra ngoài trên màn hình nhỏ */
+  height: auto;
+  border-radius: 8px; /* Bo góc cho đẹp */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Thêm bóng đổ nhẹ cho ảnh nổi bật */
+}
+
+/* --- CSS cho bố cục 4 cột --- */
+.four-column-section {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các cột xuống hàng trên màn hình nhỏ */
+  gap: 20px; /* Khoảng cách giữa các cột */
+  padding: 40px 20px; /* Thêm đệm xung quanh */
+  /* --- Thêm background riêng cho khu vực này --- */
+  background-color: #267cbe; /* Màu nền fallback nếu ảnh không tải được */
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.four-column-item {
+  flex: 1 1 200px; /* Cho phép các cột co giãn nhưng có chiều rộng cơ bản là 200px */
+  background-color: white; /* Thêm nền trắng cho item */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Thêm hiệu ứng chuyển động mượt mà */
+}
+
+.four-column-item:hover {
+  transform: translateY(-8px); /* Nhấc item lên một chút khi hover */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12); /* Tăng bóng đổ để tạo chiều sâu */
+}
+
+.four-column-item img {
+  width: 100%;
+  height: 100%;
+  height: 150px; /* Đặt chiều cao cố định cho ảnh để chừa chỗ cho text */
+  object-fit: cover; /* Đảm bảo ảnh lấp đầy và không bị méo */
+  display: block;
+}
+
+.four-column-content {
+  padding: 15px;
+}
+
+.four-column-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: #004a99;
+}
+
+.four-column-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* --- CSS cho dòng chữ mới --- */
+.centered-text-line {
+  text-align: center; /* Căn giữa */
+  color: #000000; /* Màu đen */
+  font-weight: bold; /* In đậm */
+  font-size: 2.5rem; /* Cỡ chữ to, tương tự tiêu đề "Chặng đường phát triển" */
+  padding: 40px 20px; /* Thêm khoảng đệm trên dưới và trái phải */
+  margin: 0;
+}
+
+/* --- CSS cho khu vực Tin tức --- */
+.news-section {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các cột xuống hàng trên màn hình nhỏ */
+  gap: 30px; /* Khoảng cách giữa cột trái và phải */
+  padding: 0 20px 40px 20px;
+}
+
+.news-left-column {
+  flex: 1.5; /* Cột trái chiếm 1.5 phần không gian (nhỏ hơn trước) */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; /* Khoảng cách giữa các thẻ tin */
+}
+
+.news-right-column {
+  flex: 1; /* Cột phải chiếm 1 phần không gian (tỷ lệ với cột trái đã thay đổi) */
+}
+
+.news-card {
+  /* Mỗi thẻ tin chiếm gần 50% chiều rộng cột trái */
+  flex: 1 1 calc(50% - 10px); 
+  min-width: 250px; /* Chiều rộng tối thiểu trước khi xuống hàng */
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.news-card img, .news-right-column img {
+  width: 100%;
+  display: block;
+}
+
+.news-right-column img {
+  height: 100%;
+  object-fit: cover; /* Đảm bảo ảnh lấp đầy cột phải */
+  border-radius: 8px;
+}
+
+.news-card-content {
+  padding: 15px;
+}
+
+.news-card-content p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* --- CSS cho nút bấm kêu gọi hành động (Call to Action) --- */
+.call-to-action-section {
+  text-align: center; /* Căn giữa nút bấm */
+  padding: 40px 20px 60px 20px; /* Thêm khoảng đệm trên, trái/phải, và dưới */
+  background-color: #f8f9fa; /* Thêm màu nền nhẹ để tách biệt */
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: #0077cc; /* Màu nền xanh nước biển */
+  color: white; /* Chữ màu trắng */
+  padding: 15px 40px; /* Đệm bên trong nút */
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 50px; /* Bo tròn các góc để tạo hình viên thuốc */
+  transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+}
+
+.cta-button:hover {
+  background-color: #004a99; /* Đổi sang màu xanh đậm hơn khi hover */
+  transform: scale(1.05); /* Phóng to nút lên một chút */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Thêm bóng đổ */
+}
+
+/* --- CSS cho khu vực Tầm nhìn - Sứ mệnh --- */
+.vision-mission-section {
+  background-color: #004a99; /* Nền xanh đậm đồng bộ với menu */
+  padding: 60px 20px;
+}
+
+.vision-mission-section .section-title {
+  color: white; /* Ghi đè màu tiêu đề thành màu trắng */
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Bố cục lưới responsive */
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.vm-box {
+  position: relative; /* Để định vị văn bản bên trong */
+  border-radius: 10px;
+  overflow: hidden; /* Ẩn phần ảnh thừa */
+  height: 300px;
+  cursor: pointer; /* Đổi con trỏ chuột để báo hiệu có thể tương tác */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.vm-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ảnh sẽ lấp đầy box mà không bị méo */
+  transition: transform 0.4s ease;
+}
+
+.vm-box:hover .vm-icon {
+  transform: scale(1.1); /* Phóng to ảnh khi hover */
+}
+
+.vm-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 74, 153, 0.7); /* Lớp phủ màu xanh đậm, hơi trong suốt */
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.3rem;
+  
+  /* --- Ẩn văn bản đi lúc đầu --- */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.vm-box:hover .vm-text {
+  /* --- Hiện văn bản lên khi hover --- */
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- CSS cho khu vực 3 cột 6 ảnh --- */
+.three-column-gallery {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các cột xuống hàng trên màn hình nhỏ */
+  gap: 20px;
+  padding: 0 20px 40px 20px;
+}
+
+.gallery-column {
+  flex: 1 1 300px; /* Co giãn, chiều rộng cơ bản 300px, sẽ tự xuống hàng */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Khoảng cách giữa 2 ảnh trong cùng 1 cột */
+}
+
+.gallery-item {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden; /* Đảm bảo ảnh bo góc theo thẻ div */
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.03); /* Phóng to nhẹ khi di chuột vào */
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-item-description {
+  padding: 15px;
+  text-align: center;
+}
+
+.gallery-item-description p {
+  margin: 0;
+  font-weight: bold;
+  color: #004a99;
+}
+
+/* --- CSS cho khu vực 4 ảnh đối tác --- */
+.partner-grid-section {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các cột xuống hàng trên màn hình nhỏ */
+  gap: 20px; /* Khoảng cách giữa các cột */
+  padding: 40px 20px 60px 20px; /* Đệm xung quanh */
+  background-color: #f0f4f7; /* Nền nhẹ để phân biệt */
+}
+
+.partner-item {
+  flex: 1 1 220px; /* Co giãn, chiều rộng cơ bản 220px */
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partner-item:hover {
+  transform: translateY(-10px); /* Nhấc item lên khi hover */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Bóng đổ rõ hơn */
+}
+
+.partner-item img {
+  width: 100%;
+  height: 150px; /* Chiều cao cố định cho ảnh */
+  object-fit: contain; /* Đảm bảo logo hiển thị trọn vẹn */
+  display: block;
+  padding: 10px; /* Khoảng đệm bên trong ảnh để logo không dính sát cạnh */
+}
+
+.partner-item-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.partner-item-content h4 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.partner-item-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* --- CSS cho Footer --- */
+footer {
+  background-color: #003366; /* Màu xanh navy đậm */
+  color: #ccc; /* Màu chữ xám nhạt */
+  padding-top: 50px;
+}
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 0 40px 40px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1 1 300px; /* Co giãn, chiều rộng cơ bản 300px */
+}
+
+.footer-logo {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+.footer-column h4 {
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-column h4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 2px;
+  background-color: #0077cc;
+}
+
+.footer-column p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.footer-column p i {
+  margin-right: 10px;
+  color: #0077cc;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul a {
+  color: #ccc;
+  text-decoration: none;
+  line-height: 2;
+  transition: color 0.3s ease;
+}
+
+.footer-column ul a:hover {
+  color: white;
+}
+
+.footer-social-icons a {
+  color: white;
+  font-size: 24px;
+  margin-right: 15px;
+  transition: color 0.3s ease;
+}
+
+.footer-social-icons a:hover {
+  color: #00aaff;
+}
+
+.footer-bottom {
+  background-color: #002244; /* Màu nền đậm hơn một chút */
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* --- Responsive CSS --- */
+
+/* Cho màn hình nhỏ hơn 992px (ví dụ: máy tính bảng) */
+@media (max-width: 991.98px) {
+  header {
+    flex-direction: column; /* Xếp logo và icons theo chiều dọc */
+    padding: 15px 20px;
+    align-items: flex-start; /* Căn trái các mục */
+  }
+
+  .header-icons {
+    margin-top: 15px; /* Khoảng cách giữa logo và icons */
+    justify-content: flex-start; /* Căn trái các icons */
+    width: 100%; /* Đảm bảo icons chiếm toàn bộ chiều rộng */
+  }
+
+  .main-menu ul {
+    flex-wrap: wrap; /* Cho phép các mục menu xuống hàng */
+    justify-content: center; /* Căn giữa các mục khi xuống hàng */
+  }
+
+  .main-menu a {
+    padding: 10px 15px; /* Giảm đệm cho mục menu */
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    font-size: 2rem; /* Giảm kích thước tiêu đề */
+    padding: 30px 15px;
+  }
+
+  .two-column-section {
+    flex-direction: column; /* Xếp 2 cột ảnh theo chiều dọc */
+    padding: 0 15px 30px 15px;
+  }
+
+  .single-image-section {
+    padding: 30px 15px;
+  }
+
+  .four-column-section {
+    padding: 30px 15px;
+  }
+
+  .four-column-item {
+    flex: 1 1 calc(50% - 10px); /* 2 cột trên màn hình tablet */
+  }
+
+  .news-section {
+    flex-direction: column; /* Xếp cột tin tức theo chiều dọc */
+    padding: 0 15px 30px 15px;
+  }
+
+  .news-left-column, .news-right-column {
+    flex: 1 1 100%; /* Mỗi cột chiếm toàn bộ chiều rộng */
+  }
+
+  .news-right-column img {
+    height: auto; /* Cho phép ảnh tự điều chỉnh chiều cao */
+    margin-top: 20px;
+  }
+
+  .news-card {
+    flex: 1 1 calc(50% - 10px); /* 2 tin tức trên một hàng */
+  }
+
+  .call-to-action-section {
+    padding: 30px 15px 40px 15px;
+  }
+
+  .cta-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+
+  .vision-mission-section {
+    padding: 40px 15px;
+  }
+
+  .vm-grid {
+    gap: 20px;
+  }
+
+  .three-column-gallery {
+    padding: 0 15px 30px 15px;
+  }
+
+  .gallery-column {
+    flex: 1 1 calc(50% - 10px); /* 2 cột trong gallery */
+  }
+
+  .four-image-row {
+    padding: 30px 15px;
+  }
+
+  .image-item {
+    flex: 1 1 calc(50% - 10px); /* 2 ảnh trên một hàng */
+  }
+
+  .partner-grid-section {
+    padding: 30px 15px 40px 15px;
+  }
+
+  .partner-item {
+    flex: 1 1 calc(50% - 10px); /* 2 đối tác trên một hàng */
+  }
+
+  .footer-main {
+    flex-direction: column; /* Xếp các cột footer theo chiều dọc */
+    padding: 0 15px 30px 15px;
+  }
+
+  .footer-column {
+    flex: 1 1 100%; /* Mỗi cột footer chiếm toàn bộ chiều rộng */
+    margin-bottom: 20px;
+  }
+
+  .footer-column h4::after {
+    left: 50%; /* Căn giữa gạch chân tiêu đề */
+    transform: translateX(-50%);
+  }
+}
+
+/* Cho màn hình nhỏ hơn 768px (ví dụ: điện thoại di động) */
+@media (max-width: 767.98px) {
+  .logo a {
+    flex-direction: column; /* Xếp logo và text theo chiều dọc */
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo-text {
+    margin-top: 10px;
+  }
+
+  .header-icons {
+    justify-content: center; /* Căn giữa icons */
+  }
+
+  .main-menu ul {
+    flex-direction: column; /* Xếp menu theo chiều dọc */
+    gap: 5px;
+  }
+
+  .main-menu a {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .banner-image {
+    height: 40vh; /* Giảm chiều cao banner trên di động */
+    min-height: 250px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    padding: 25px 10px;
+  }
+
+  .four-column-item,
+  .news-card,
+  .gallery-column,
+  .image-item,
+  .partner-item {
+    flex: 1 1 100%; /* Tất cả các cột/item chiếm toàn bộ chiều rộng */
+  }
+
+  .news-left-column {
+    gap: 15px; /* Giảm khoảng cách giữa các news-card */
+  }
+
+  .vm-grid {
+    grid-template-columns: 1fr; /* 1 cột trên di động */
+  }
+
+  .vm-box {
+    height: 250px; /* Giảm chiều cao của vm-box */
+  }
+
+  .footer-column h4::after {
+    left: 50%; /* Đảm bảo gạch chân tiêu đề footer vẫn căn giữa */
+    transform: translateX(-50%);
+  }
+
+  .footer-social-icons {
+    text-align: center;
+  }
+}
+
